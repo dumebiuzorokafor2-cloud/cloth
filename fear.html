@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <title>NOIR — Black & White Clothing</title>
+  <link rel="icon" href="noir.png">
+  <meta name="description" content="NOIR — Minimal black & white clothing brand. Shop premium monochrome pieces." />
+
+  <style>
+    :root{--bg:#fff;--fg:#111;--muted:#666;--accent:#000;--glass:rgba(255,255,255,0.04)}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;background:#fff;color:var(--fg);-webkit-font-smoothing:antialiased;line-height:1.45;padding:24px;}
+    a{color:inherit;text-decoration:none}
+
+    /* ====== Layout ====== */
+    .container{max-width:1100px;margin:0 auto}
+    header{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+    .brand{display:flex;gap:12px;align-items:center;}
+    .logo{width:56px;height:56px;border-radius:8px;background:#000;color:#fff;display:grid;place-items:center;font-weight:700;font-size:18px}
+    .brand h1{font-size:18px;letter-spacing:1px}
+    nav{display:flex;gap:14px;align-items:center}
+    .nav-link{font-size:14px;color:var(--muted)}
+
+
+    /* ====== Hero ====== */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;margin:28px 0;}
+    .hero .eyebrow{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:2px}
+    .hero h2{font-size:38px;line-height:1.05;margin-top:8px}
+    .hero p{color:var(--muted);margin-top:14px}
+    .cta{margin-top:18px;display:flex;gap:12px}
+    .btn{padding:12px 18px;border-radius:10px;font-weight:600;cursor:pointer;border:2px solid #000;background:#000;color:#fff; }
+    .btn.outline{background:transparent;color:#000}
+
+    .hero-image img{width:100%;height:300px;object-fit:cover;border-radius:8px}
+
+    /* ====== Product Grid ====== */
+    .products{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:26px 0;}
+    .card{background:white;border-radius:12px;padding:12px;border:1px solid #eaeaea;display:flex;flex-direction:column;gap:8px; height: 90vh;}
+    .product-image img{width:100%;height:300px;object-fit:cover;border-radius:8px}
+    .price{font-weight:700}
+    .cart{position:fixed;right:20px;bottom:20px;background:#000;color:#fff;padding:14px;border-radius:14px;cursor:pointer}
+    .drawer{position:fixed;right:20px;bottom:80px;background:#fff;color:#111;width:360px;border-radius:12px;padding:16px;border:1px solid #e6e6e6;display:none; overflow-y:auto; max-height: 500px; padding-right: 6px;} 
+    /* optional: minimal scrollbar */
+#drawer::-webkit-scrollbar {
+  width: 6px;
+}
+#drawer::-webkit-scrollbar-thumb {
+  background: #999;
+  border-radius: 3px;
+}
+#drawer::-webkit-scrollbar-track {
+  background: transparent;
+}
+    .drawer.open{display:block}
+    .close-btn{background:transparent;font-size:20px;cursor:pointer;color:#666;border:2; border-radius: 2px;}
+    .line{display:flex;justify-content:space-between;margin:8px 0}
+    .muted{color:var(--muted);font-size:13px}
+
+        /* ====== Forms ====== */
+    .form-row{display:flex;gap:8px;margin-top:8px}
+    label{font-size:13px;color:var(--muted);display:block;margin-bottom:6px}
+    input,select,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #ddd}
+    .pay-btn{width:100%;padding:12px;border-radius:10px;border:0;background:#000;color:#fff;font-weight:700;margin-top:12px}
+
+    /* ====== Footer ====== */
+    footer{margin-top:48px;padding:20px 0;border-top:1px solid #eee;color:var(--muted);font-size:14px}
+    /* ====== Responsive ====== */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr}
+      .products{grid-template-columns:repeat(2,1fr)}
+      .hero-right{order:2}
+    }
+    @media (max-width:560px){
+      .products{grid-template-columns:1fr}
+      .drawer{right:8px;left:8px;width:auto}
+      header{flex-direction:column;align-items:flex-start;gap:12px}
+    }
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">NOIR</div>
+        <div>
+          <h1>NOIR</h1>
+          <div class="muted">Black & White Clothing</div>
+        </div>
+      </div>
+
+      <nav>
+        <a class="nav-link" href="#products">Shop</a>
+        <a class="nav-link" href="#about">About</a>
+        <a class="nav-link" href="#contact">Contact</a>
+        <div id="cartCount" class="muted">0 items</div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-label="hero">
+        <div>
+          <div class="eyebrow">New Collection</div>
+          <h2>Minimal. Clean. NOIR.</h2>
+          <p>Crafted monochrome essentials — elevated tees, tailored jackets and wardrobe staples designed for lasting style.</p>
+          <div class="cta">
+            <button class="btn" onclick="scrollToSection('products')">Shop Collection</button>
+            <button class="btn outline" onclick="scrollToSection('about')">Learn More</button>
+          </div>
+
+          <div style="margin-top:20px;">
+            <div style="display:flex;gap:10px;align-items:center">
+              <div style="width:56px;height:56px;border-radius:8px;background:#111;color:#fff;display:grid;place-items:center;font-weight:700"><i class="fa-solid fa-cart-shopping"></i></div>
+              <div>
+                <div style="font-weight:700">Free shipping</div>
+                <div class="muted">on orders over ₦40,000</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-right">
+          <div class="hero-image"><img src="jacket.png" alt="" width="200"></div>
+          <div style="margin-top:12px">
+            <div style="font-weight:700">The Noir Jacket</div>
+            <div class="muted">Timeless tailoring — ₦62,000</div>
+            <div style="margin-top:12px;display:flex;gap:8px">
+              <button class="btn" onclick="addToCart(sampleProducts[0])">Add to cart</button>
+              <button class="btn outline" onclick="openDrawer()">View Cart</button>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section id="products">
+        <h2 style="margin-bottom:12px">Shop</h2>
+        <div class="products" id="productGrid">
+            <!-- <img src="jacket.png" alt="" width="200"> -->
+        </div>
+      </section>
+
+      <section id="about" style="margin-top:24px">
+        <h2>About NOIR</h2>
+        <p class="muted" style="margin-top:8px;max-width:720px">🖤 The NOIR Collection
+
+The NOIR Collection is a curated line of monochrome essentials designed to embody timeless elegance and effortless style. Every piece is crafted with precision, combining premium fabrics, clean silhouettes, and a black-and-white aesthetic that speaks to modern minimalism. <br>
+
+✦ Key Pieces: <br>
+
+1. The Noir Jacket — A tailored staple built for structure and sophistication.
+<br>
+2. The Monochrome Tee — A bold yet minimal T-shirt featuring the iconic NOIR branding. <br>
+
+3. Slim Tailored Pants — Sleek trousers with clean lines, perfect for day-to-night versatility. <br>
+
+4. Minimal Sneakers — Crisp white leather sneakers with understated detailing. <br>
+
+5. Everyday Hoodie — A cozy yet elevated hoodie made for layering. <br>
+
+6. Classic Shirt — A refined white shirt, essential for a polished wardrobe. <br>
+
+✦ Philosophy: 
+
+The collection reflects the art of simplicity, proving that style doesn’t need excess—it needs clarity. By stripping away distractions, NOIR highlights craftsmanship, fit, and durability. <br>
+
+✦ The Mood:
+
+Monochrome fashion is more than color; it’s a statement of confidence. The NOIR Collection is designed for individuals who value subtle luxury, quiet strength, and timeless fashion that never fades.</p>
+      </section>
+
+      <section id="contact" style="margin-top:24px">
+        <h2>Contact</h2>
+        <form id="contactForm" style="max-width:560px;margin-top:12px" onsubmit="event.preventDefault(); alert('Thanks — we will get back to you!')">
+          <label for="name">Your name</label>
+          <input id="name" required />
+          <label for="email" style="margin-top:8px">Email</label>
+          <input id="email" type="email" required />
+          <label for="message" style="margin-top:8px">Message</label>
+          <textarea id="message" rows="4"></textarea>
+          <button class="pay-btn" type="submit">Send message</button>
+        </form>
+      </section>
+
+      <footer>
+        © <span id="year"></span> NOIR — Black & White Clothing • Built with care
+      </footer>
+    </main>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div id="drawer" class="drawer" role="dialog" aria-hidden="true">
+    <h3>Your Cart</h3>
+    <button class="close-btn" aria-label="Close cart" onclick="closeDrawer()">×</button>
+    <div id="cartItems"></div>
+    <div class="line" style="border-top:1px solid #eee;padding-top:10px;margin-top:12px">
+    
+      <div class="muted">Subtotal</div>
+      <div id="subtotal">₦0</div>
+    </div>
+
+    <div style="margin-top:10px">
+      <h4>Checkout</h4>
+      <form id="checkoutForm" onsubmit="handleCheckout(event)">
+        <label for="fullname">Full name</label>
+        <input id="fullname" required />
+        <label for="address" style="margin-top:8px">Shipping address</label>
+        <input id="address" required />
+        <label for="card" style="margin-top:8px">Card number</label>
+        <input id="card" placeholder="4242 4242 4242 4242" required maxlength="19"/>
+        <div class="form-row">
+          <div style="flex:1">
+            <label for="exp">Exp</label>
+            <input id="exp" placeholder="MM/YY" required maxlength="5"/>
+          </div>
+          <div style="width:110px">
+            <label for="cvc">CVC</label>
+            <input id="cvc" placeholder="123" required maxlength="3" />
+          </div>
+        </div>
+        <button class="pay-btn" type="submit">Pay Now</button>
+      </form>
+      <div class="muted" style="font-size:12px;margin-top:8px">This demo uses a mock payment form.</div>
+    </div>
+  </div>
+
+  <button class="cart" aria-label="Open cart" onclick="openDrawer()">🛍 Cart</button>
+
+  <script>
+    const sampleProducts = [
+      {id:1,title:'Noir Jacket',price:62000,desc:'Tailored jacket in premium fabric.',img:'jacket.png'},
+      {id:2,title:'Monochrome Tee',price:9500,desc:'Soft cotton tee, perfect fit.',img:'tee.png'},
+      {id:3,title:'Slim Tailored Pants',price:34000,desc:'Clean lines for everyday wear.',img:'plain.png'},
+      {id:4,title:'Minimal Sneakers',price:42000,desc:'All white leather.',img:'min.png'},
+      {id:5,title:'Everyday Hoodie',price:15000,desc:'Comfortable, elevated hoodie.',img:'hoodie.png'},
+      {id:6,title:'Classic Shirt',price:18500,desc:'Crisp shirt for refined looks.',img:'white.png'},
+      {id:7,title:'Classic Beanie',price:12500,desc:'The NOIR Beanie blends comfort and minimalism, finished with our signature black-and-white branding.',img:'a_beanie_and_make_it_look_real.jpeg'}
+    ];
+
+    let cart = [];
+    const formatN = n => '₦' + n.toLocaleString();
+
+    function renderProducts(){
+      const grid = document.getElementById('productGrid');
+      grid.innerHTML = '';
+      sampleProducts.forEach(p=>{
+        const card = document.createElement('article');
+        card.className = 'card';
+        card.innerHTML = `
+          <div class="product-image"><img src="${p.img}" alt="${p.title}" width="250" height="200" /></div>
+          <div><strong>${p.title}</strong><br><span class="muted">${p.desc}</span></div>
+          <div class="price">${formatN(p.price)}</div>
+          <div style="margin-top:8px;display:flex;flex-direction:column;gap:6px">
+                <button class="btn" onclick='addToCart(${JSON.stringify(p)})'>Add</button>
+                <button class="btn outline" onclick='quickView(${JSON.stringify(p)})'>View</button>
+              
+          
+        `;
+        grid.appendChild(card);
+      })
+    }
+
+    // ====== Cart actions ======
+    function addToCart(product){
+      const existing = cart.find(i=>i.id===product.id);
+      if(existing) existing.qty++;
+      else cart.push({...product,qty:1});
+      updateCartUI();
+      openDrawer();
+    }
+
+    function removeFromCart(id){
+      cart = cart.filter(i=>i.id!==id);
+      updateCartUI();
+    }
+
+    function changeQty(id,delta){
+      const item = cart.find(i=>i.id===id);
+      if(!item) return;
+      item.qty += delta;
+      if(item.qty<1) removeFromCart(id);
+      updateCartUI();
+    }
+
+    function updateCartUI(){
+      const cartItems = document.getElementById('cartItems');
+      cartItems.innerHTML = '';
+      let subtotal = 0;
+      cart.forEach(i=>{
+        subtotal += i.price * i.qty;
+        const el = document.createElement('div');
+        el.className = 'line';
+        el.innerHTML = `
+        <div style="flex:1">
+            <div style="font-weight:700">${i.title}</div>
+            <div class="muted">${i.qty} × ${formatN(i.price)}</div>
+          </div>
+          <div style="text-align:right">
+            <div>${formatN(i.price*i.qty)}</div>
+            <div style="margin-top:8px;display:flex;gap:6px;justify-content:flex-end">
+              <button onclick='changeQty(${i.id},-1)' class='muted' style='border:0;background:transparent;cursor:pointer'>−</button>
+              <button onclick='changeQty(${i.id},1)' class='muted' style='border:0;background:transparent;cursor:pointer'>+</button>
+              <button onclick='removeFromCart(${i.id})' style='border:0;background:transparent;color:#c00;cursor:pointer'>Remove</button>
+            </div>
+          </div>
+        `;
+        cartItems.appendChild(el);
+      });
+      document.getElementById('subtotal').innerText = formatN(subtotal);
+      document.getElementById('cartCount').innerText = `${cart.reduce((s,i)=>s+i.qty,0)} items`;
+    }
+
+    function openDrawer(){
+      document.getElementById('drawer').classList.add('open');
+      document.getElementById('drawer').setAttribute('aria-hidden','false');
+    }
+    function closeDrawer(){
+      document.getElementById('drawer').classList.remove('open');
+      document.getElementById('drawer').setAttribute('aria-hidden','true');
+    }
+    
+
+    function quickView(product){
+      alert(product.title + '\n\n' + product.desc + '\n' + formatN(product.price));
+    }
+
+    function scrollToSection(id){
+      document.getElementById(id).scrollIntoView({behavior:'smooth'});
+    }
+
+    // ====== Checkout (mock) ======
+    function handleCheckout(e){
+      e.preventDefault();
+      if(cart.length===0){alert('Your cart is empty');return}
+      // Basic validation
+      const name = document.getElementById('fullname').value.trim();
+      const address = document.getElementById('address').value.trim();
+      if(!name||!address){alert('Please enter name and address');return}
+
+      // In production: integrate with a payment gateway here (Stripe/Paystack/PayPal).
+      // Example: collect card details securely with Stripe Elements, then send the payment token to your backend.
+
+      alert('Thank you! Payment processed (demo). Order placed.');
+      cart = [];
+      updateCartUI();
+      closeDrawer();
+    }
+
+    // ====== Init ======
+    document.getElementById('year').innerText = new Date().getFullYear();
+    renderProducts();
+    updateCartUI();
+
+    // Close drawer when clicking outside
+    window.addEventListener('click', (ev)=>{
+      const drawer = document.getElementById('drawer');
+      const cartBtn = document.querySelector('.cart');
+      if(!drawer.contains(ev.target) && !cartBtn.contains(ev.target) && !ev.target.closest('.btn')){
+        // don't auto-close if clicking on add/view buttons
+        // keep it simple for demo
+      }
+    })
+
+  </script>
+</body>
+</html>
+
+  </script>
+</body>
+</html>
